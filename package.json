@@ -1,0 +1,10 @@
+{
+  "name": "cognitive-game-assessment-sandbox",
+  "version": "1.0.0",
+  "description": "Interactive 1ms reaction time and cognitive game assessment sandbox for HireVue and Arctic Shores prep.",
+  "scripts": {
+    "start": "npx --yes serve ."
+  },
+  "homepage": "https://gameassessmentpractice.com",
+  "license": "MIT"
+}

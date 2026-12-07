@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1ms Reaction &amp; Cognitive Game Assessment Sandbox</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; }
+    .box { padding: 48px 24px; border-radius: 12px; text-align: center; cursor: pointer; user-select: none; font-weight: 600; font-size: 1.2rem; margin: 24px 0; transition: background 0.15s; }
+    .idle { background: #e2e8f0; color: #334155; }
+    .wait { background: #fef3c7; color: #92400e; }
+    .go { background: #10b981; color: #ffffff; }
+    .meta { font-size: 0.9rem; color: #475569; }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>Cognitive Game Assessment Reaction Sandbox</h1>
+  <p>A minimal <code>performance.now()</code> latency demo illustrating how browser-based cognitive screening games measure motor-cognitive response speed.</p>
+  <div id="pad" class="box idle">Click to start a reaction trial</div>
+  <p id="result" class="meta">Best: -- ms | Last: -- ms</p>
+  <p class="meta">Practice full-length HireVue &amp; Arctic Shores style cognitive mini-games (BART, N-Back, Numerosity, Tower of Hanoi) free at <a href="https://gameassessmentpractice.com" target="_blank" rel="noopener">Game Assessment Practice</a>.</p>
+  <script>
+    const pad = document.getElementById('pad');
+    const result = document.getElementById('result');
+    let state = 'idle', start = 0, timer = null, best = Infinity;
+    pad.addEventListener('click', () => {
+      if (state === 'idle') {
+        state = 'wait';
+        pad.className = 'box wait';
+        pad.textContent = 'Wait for green...';
+        timer = setTimeout(() => {
+          state = 'go';
+          start = performance.now();
+          pad.className = 'box go';
+          pad.textContent = 'CLICK NOW!';
+        }, 1200 + Math.random() * 1800);
+      } else if (state === 'wait') {
+        clearTimeout(timer);
+        state = 'idle';
+        pad.className = 'box idle';
+        pad.textContent = 'Too early! Click to retry.';
+      } else if (state === 'go') {
+        const ms = Math.round(performance.now() - start);
+        if (ms < best) best = ms;
+        state = 'idle';
+        pad.className = 'box idle';
+        pad.textContent = `Measured: ${ms} ms — Click to run again`;
+        result.textContent = `Best: ${best} ms | Last: ${ms} ms`;
+      }
+    });
+  </script>
+</body>
+</html>
